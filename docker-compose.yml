@@ -1,0 +1,53 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sigedtour-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:${APP_PORT:-8000}
+      APP_TIMEZONE: ${APP_TIMEZONE:-UTC}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-sigedtour}
+      DB_USERNAME: ${DB_USERNAME:-sigedtour}
+      DB_PASSWORD: ${DB_PASSWORD:-sigedtour}
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      ADMIN_NAME: ${ADMIN_NAME:-Administrateur}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@gmail.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-password}
+    ports:
+      - "${APP_PORT:-8000}:80"
+    volumes:
+      - storage_data:/var/www/html/storage
+
+  db:
+    image: postgres:16-alpine
+    container_name: sigedtour-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-sigedtour}
+      POSTGRES_USER: ${DB_USERNAME:-sigedtour}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-sigedtour}
+    ports:
+      - "${FORWARD_DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-sigedtour} -d ${DB_DATABASE:-sigedtour}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  storage_data:

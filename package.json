@@ -1,0 +1,21 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "overrides": {
+        "vite-plugin-full-reload": {
+            "picomatch": "^2.3.2"
+        }
+    },
+    "devDependencies": {
+        "axios": "^1.14.0",
+        "laravel-vite-plugin": "^3.0.0",
+        "vite": "^8.0.3"
+    },
+    "dependencies": {
+        "bs-stepper": "^1.7.0"
+    }
+}

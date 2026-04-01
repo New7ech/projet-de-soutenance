@@ -1,0 +1,65 @@
+# Laravel
+/vendor
+/node_modules
+/public/storage
+/storage/*.key
+/.env
+/.env.*
+/.idea
+/.vscode
+/.history
+/.phpunit.result.cache
+Homestead.yaml
+Homestead.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env.backup
+.phpunit.result.cache
+
+# Ignore build outputs
+/public/hot
+/public/storage
+/storage/app/public
+/storage/framework/cache/data
+/storage/framework/sessions
+/storage/framework/views
+/storage/logs
+
+# Ignore composer vendor directories
+/vendor
+
+# Ignore npm and yarn
+/node_modules
+/npm-debug.log*
+yarn-debug.log*
+.yarn/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE files
+.idea/
+.vscode/
+
+# Ignore logs
+*.log
+
+# Ignore compiled files
+*.cache
+*.class
+*.jar
+*.war
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.sql
+
+# Ignore dist files
+/public/build
+/public/mix-manifest.json
+/public/manifest.json
+/public/service-worker.js
+/public/precache-manifest.*.js
